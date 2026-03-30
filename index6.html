@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mira | Deine digitale Portrait-Begleiterin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --denim-blue: #5b7c99;
+            --off-white: #fcfaf8;
+            --soft-gray: #e5e5e5;
+            --warm-nude: #d7ccc8;
+            --text-dark: #333333;
+            --accent: #b0bec5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--off-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            position: absolute;
+            width: 100%;
+            z-index: 100;
+            background: rgba(252, 250, 248, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .logo-img { height: 40px; border-radius: 4px; }
+
+        .nav-links { display: none; }
+        @media (min-width: 768px) {
+            .nav-links { display: flex; gap: 30px; }
+            .nav-links a { text-decoration: none; color: var(--text-dark); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+            .nav-links a:hover { color: var(--denim-blue); }
+        }
+
+        /* Hero Slider */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .slider {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            animation: slideAnim 15s infinite;
+        }
+
+        /* Bilder aus Asset-Analyse */
+        .slide:nth-child(1) { background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), url('22 (6).jpg'); animation-delay: 0s; }
+        .slide:nth-child(2) { background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), url('22 (4).jpg'); animation-delay: 5s; }
+        .slide:nth-child(3) { background-image: linear-gradient(rgba(0,0,0,0.15), rgba(0,0,0,0.15)), url('mia-spiegel.jpg'); animation-delay: 10s; }
+
+        @keyframes slideAnim {
+            0% { opacity: 0; transform: scale(1.1); }
+            5% { opacity: 1; }
+            33% { opacity: 1; }
+            38% { opacity: 0; transform: scale(1); }
+            100% { opacity: 0; }
+        }
+
+        .hero-content { max-width: 850px; padding: 20px; z-index: 10; }
+        .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 20px; text-shadow: 0 2px 15px rgba(0,0,0,0.2); }
+        .hero-content p { font-size: clamp(1rem, 2vw, 1.25rem); margin-bottom: 35px; font-weight: 300; max-width: 600px; margin-inline: auto; }
+
+        .cta-btn {
+            background-color: var(--denim-blue);
+            color: white;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: 0.4s ease;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+        }
+        .cta-btn:hover { background-color: transparent; border-color: white; backdrop-filter: blur(5px); }
+
+        /* Sections */
+        section { padding: 120px 8%; }
+
+        .section-tag { text-transform: uppercase; color: var(--denim-blue); font-size: 0.75rem; letter-spacing: 3px; margin-bottom: 15px; display: block; font-weight: 600; }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .grid-container { grid-template-columns: 1fr 1fr; }
+        }
+
+        .content-text h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 25px; color: var(--text-dark); line-height: 1.2; }
+        .content-text p { margin-bottom: 20px; color: #555; font-size: 1.05rem; }
+
+        .image-wrapper img { width: 100%; border-radius: 4px; display: block; box-shadow: 0 30px 60px rgba(0,0,0,0.08); }
+
+        /* Character DNA Section */
+        .dna-section { background-color: #f4f1ee; text-align: center; }
+        .dna-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+        .dna-card {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+        .dna-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .dna-card h3 { margin-bottom: 15px; font-size: 1.4rem; color: var(--denim-blue); }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .gallery-item { overflow: hidden; border-radius: 4px; height: 500px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #d1d1d1;
+            padding: 100px 8% 40px;
+            text-align: center;
+        }
+        .footer-logo { height: 50px; filter: grayscale(1) brightness(2); margin-bottom: 40px; }
+        .footer-cta h2 { color: white; margin-bottom: 40px; }
+        .footer-nav { margin: 40px 0; border-top: 1px solid #333; border-bottom: 1px solid #333; padding: 25px 0; }
+        .footer-nav a { color: #888; text-decoration: none; margin: 0 20px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-nav a:hover { color: white; }
+        .copy { font-size: 0.75rem; color: #555; margin-top: 40px; }
+
+        /* Utility */
+        .highlight { color: var(--denim-blue); font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <img src="100.jpg" alt="Mira" class="logo-img">
+        </div>
+        <div class="nav-links">
+            <a href="#vision">Vision</a>
+            <a href="#dna">Identität</a>
+            <a href="#begleitung">Begleitung</a>
+            <a href="#gallery">Portfolio</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="slider">
+            <div class="slide"></div>
+            <div class="slide"></div>
+            <div class="slide"></div>
+        </div>
+        <div class="hero-content">
+            <span class="section-tag" style="color:rgba(255,255,255,0.8)">Mira – Portrait Guide</span>
+            <h1>Sicherheit vor der Kamera finden.</h1>
+            <p>Mira ist deine digitale Begleiterin auf dem Weg zu natürlichen, ausdrucksstarken Portraits. Authentisch, nahbar und stilvoll.</p>
+            <a href="#vision" class="cta-btn">Das Konzept entdecken</a>
+        </div>
+    </header>
+
+    <section id="vision">
+        <div class="grid-container">
+            <div class="image-wrapper">
+                <img src="22 (1).jpg" alt="Mira Portrait">
+            </div>
+            <div class="content-text">
+                <span class="section-tag">Das Projekt</span>
+                <h2>Interesse in Vertrauen verwandeln.</h2>
+                <p>Viele Frauen fühlen sich vor der Kamera unsicher. Mira löst dieses Problem, indem sie Posing und Styling greifbar macht.</p>
+                <p>Als <span class="highlight">digitale Portrait-Begleiterin</span> schafft sie Nähe und senkt Hemmschwellen. Ihre Botschaft ist klar: Du musst kein Model sein, um auf Bildern schön, natürlich und präsent zu wirken.</p>
+                <p>Sie verkörpert Natürlichkeit und Lebensfreude – ganz ohne die Härte klassischer Glamour-Inszenierungen.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="dna" class="dna-section">
+        <span class="section-tag">Charakter-DNA</span>
+        <h2>Visuelle Werte & Ästhetik</h2>
+        <div class="dna-grid">
+            <div class="dna-card">
+                <h3>Natürlichkeit</h3>
+                <p>Fotorealistische Details, echte Hauttexturen und eine entspannte Ganzkörperhaltung definieren ihren Look.</p>
+            </div>
+            <div class="dna-card">
+                <h3>Signature Stil</h3>
+                <p>Helles Denim-on-Denim, kombiniert mit Off-White und Soft-Grau für eine moderne, ruhige Bildwirkung.</p>
+            </div>
+            <div class="dna-card">
+                <h3>Kommunikation</h3>
+                <p>Ein warmes Lächeln und direkter Blickkontakt schaffen sofortige Sympathie und professionelles Vertrauen.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="begleitung">
+        <div class="grid-container">
+            <div class="content-text">
+                <span class="section-tag">Einsatzgebiete</span>
+                <h2>Mehr als nur eine Werbefigur.</h2>
+                <p>Mira begleitet den gesamten Kundenprozess auf Instagram – von der ersten Inspiration bis zum fertigen Angebot.</p>
+                <ul style="list-style: none; margin-top: 25px;">
+                    <li style="margin-bottom: 15px;">● <span class="highlight">Posing-Coach:</span> Visualisierung von hilfreichen Tipps.</li>
+                    <li style="margin-bottom: 15px;">● <span class="highlight">Styling-Beraterin:</span> Outfit-Ideen in harmonischen Farben.</li>
+                    <li style="margin-bottom: 15px;">● <span class="highlight">Social Sales:</span> Sympathische Präsentation von Angeboten.</li>
+                </ul>
+            </div>
+            <div class="image-wrapper">
+                <img src="22 (2).jpg" alt="Mira im Studio">
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" style="background-color: white;">
+        <span class="section-tag">Asset Portfolio</span>
+        <h2>Visuelle Konsistenz</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="22 (3).jpg" alt="Mira Posing"></div>
+            <div class="gallery-item"><img src="22 (5).jpg" alt="Mira Profil"></div>
+            <div class="gallery-item"><img src="22(8).jpg" alt="Mira Close-up"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-cta">
+            <img src="100.jpg" alt="Logo" class="footer-logo">
+            <h2>Bereit für dein Portrait-Erlebnis?</h2>
+            <a href="#" class="cta-btn">Jetzt Shooting anfragen</a>
+        </div>
+        
+        <nav class="footer-nav">
+            <a href="#">Vision</a>
+            <a href="#">Styling</a>
+            <a href="#">Impressum</a>
+            <a href="#">Datenschutz</a>
+        </nav>
+
+        <p class="copy">
+            &copy; 2026 Mira - Portrait Guide. Entwickelt für moderne Fotografie-Marken.<br>
+            Alle Bilder und Konzepte basieren auf der Mira KI-Charakter-Identität.
+        </p>
+    </footer>
+
+</body>
+</html>
